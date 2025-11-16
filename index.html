@@ -1,56 +1,29 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>AirDroid Web Clone</title>
-<link rel="shortcut icon" href="https://cdn1.airdroid.com/V3652510131604/theme/stock/images/favicon.ico" type="image/x-icon"/>
-<link href="https://cdn2.airdroid.com/V3652510131604/theme/stock/style.css" rel="stylesheet"/>
-<script>
-window.options = {
-    baseUri: "https://cdn1.airdroid.com/V3652510131604/",
-    fileList: {
-        required: ["https://cdn1.airdroid.com/V3652510131604/js/required.js"],
-        resource: [
-            "https://cdn1.airdroid.com/V3652510131604/js/resource_1.js",
-            "https://cdn1.airdroid.com/V3652510131604/js/resource_2.js"
-        ],
-        bg: [
-            "https://cdn1.airdroid.com/V3652510131604/js/bg_1.js",
-            "https://cdn1.airdroid.com/V3652510131604/js/bg_2.js"
-        ]
-    },
-    qrSocketUrl: "wss://ws.airdroid.com:8091/webNode?code=",
-    uploadUrl: "https://upload.airdroid.com/",
-    wwwUrl: "https://www.airdroid.com/",
-    userApiUrl: "https://id4.airdroid.com/",
-};
-</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AirDroid Web Fullscreen</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background: #000;
+  }
+  iframe {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    border: none;
+  }
+</style>
 </head>
-<body class="auth-bg">
-
-<div id="block-loading">
-    <div class="airdroid"></div>
-    <div class="block-loading-area"><div class="block-loading-bar"></div></div>
-    <div class="block-loading-text">0%</div>
-</div>
-
-<script src="https://cdn1.airdroid.com/V3652510131604/js/lib/upgradeBrowser.js"></script>
-<script src="https://cdn1.airdroid.com/V3652510131604/js/config_web.js"></script>
-
-<script>
-  // Simulate a working loading bar for demo purposes
-  let progress = 0;
-  const bar = document.querySelector('.block-loading-bar');
-  const text = document.querySelector('.block-loading-text');
-  const interval = setInterval(() => {
-    progress += 5;
-    if(progress > 100) progress = 100;
-    bar.style.width = progress + '%';
-    text.textContent = progress + '%';
-    if(progress >= 100) clearInterval(interval);
-  }, 100);
-</script>
-
+<body>
+<iframe src="https://web.airdroid.com/" allow="camera; microphone; clipboard-read; clipboard-write; fullscreen"></iframe>
 </body>
 </html>
